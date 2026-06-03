@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jazz as a Cultural Revolution</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Josefin+Sans:wght@100;300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dim: #7a6030;
+    --dark: #0d0b07;
+    --dark2: #151208;
+    --dark3: #1e1a10;
+    --dark4: #2a2416;
+    --cream: #f5edd8;
+    --cream-dim: #c8b99a;
+    --cream-mute: #7a6e58;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(13,11,7,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 100;
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 300;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--cream-dim);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8rem 2rem 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,168,76,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 60%),
+      var(--dark);
+  }
+
+  /* animated musical staff lines */
+  .hero-lines {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .hero-line {
+    position: absolute;
+    left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 0%, rgba(201,168,76,0.12) 20%, rgba(201,168,76,0.12) 80%, transparent 100%);
+    animation: lineFade 6s ease-in-out infinite;
+  }
+  .hero-line:nth-child(1) { top: 38%; animation-delay: 0s; }
+  .hero-line:nth-child(2) { top: 42%; animation-delay: 0.4s; }
+  .hero-line:nth-child(3) { top: 46%; animation-delay: 0.8s; }
+  .hero-line:nth-child(4) { top: 50%; animation-delay: 1.2s; }
+  .hero-line:nth-child(5) { top: 54%; animation-delay: 1.6s; }
+
+  @keyframes lineFade {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 860px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 100;
+    font-size: 11px;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2.5rem;
+    animation: fadeUp 1s ease both;
+  }
+
+  .hero-title {
+    font-size: clamp(3.5rem, 10vw, 7rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--cream);
+    animation: fadeUp 1s 0.2s ease both;
+    margin-bottom: 0.5rem;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+    font-weight: 300;
+  }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--cream-dim);
+    letter-spacing: 0.08em;
+    animation: fadeUp 1s 0.4s ease both;
+    margin-top: 1.5rem;
+  }
+
+  .hero-rule {
+    width: 1px;
+    height: 80px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    margin: 3rem auto 0;
+    animation: fadeUp 1s 0.6s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 6rem 2rem;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+
+  section:first-of-type { border-top: none; }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .section-number {
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 100;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--gold-dim);
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--cream);
+    font-style: italic;
+  }
+
+  .body-text {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: var(--cream-dim);
+    line-height: 1.9;
+    margin-bottom: 1.5rem;
+    max-width: 720px;
+  }
+
+  /* ── OVERVIEW PULLQUOTE ── */
+  .pullquote {
+    margin: 3rem 0;
+    padding: 2rem 0 2rem 2.5rem;
+    border-left: 2px solid var(--gold);
+    font-size: 1.6rem;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.4;
+    max-width: 680px;
+  }
+
+  /* ── SOURCES ── */
+  .sources {
+    margin-top: 2rem;
+    padding: 1.2rem 1.5rem;
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 2px;
+    background: rgba(201,168,76,0.03);
+  }
+
+  .sources-label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 300;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 0.6rem;
+  }
+
+  .sources a {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--cream-mute);
+    text-decoration: none;
+    line-height: 1.8;
+    transition: color 0.2s;
+    word-break: break-all;
+  }
+  .sources a:hover { color: var(--gold); }
+
+  /* ── PHOTOS GRID ── */
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    margin-top: 1rem;
+  }
+
+  .photo-item {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .photo-item:nth-child(1) { grid-column: span 2; }
+  .photo-item:nth-child(4) { grid-column: span 2; }
+
+  .photo-thumb {
+    background: var(--dark3);
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.75rem;
+    border: 1px solid rgba(201,168,76,0.08);
+    transition: border-color 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .photo-item:nth-child(1) .photo-thumb { aspect-ratio: 16/7; }
+  .photo-item:nth-child(4) .photo-thumb { aspect-ratio: 16/7; }
+
+  .photo-thumb::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.03) 0%, transparent 60%);
+    transition: opacity 0.4s;
+  }
+
+  .photo-item:hover .photo-thumb { border-color: rgba(201,168,76,0.3); }
+  .photo-item:hover .photo-thumb::before { opacity: 3; }
+
+  .photo-icon {
+    font-size: 2rem;
+    opacity: 0.3;
+    line-height: 1;
+  }
+
+  .photo-label-top {
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 100;
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.7;
+  }
+
+  .photo-overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(13,11,7,0.97) 0%, rgba(13,11,7,0.6) 60%, transparent 100%);
+    padding: 1.5rem 1.25rem 1.25rem;
+    transform: translateY(calc(100% - 3rem));
+    transition: transform 0.45s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .photo-item:hover .photo-overlay { transform: translateY(0); }
+
+  .photo-overlay-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    margin-bottom: 0.4rem;
+    font-style: italic;
+  }
+
+  .photo-overlay-caption {
+    font-size: 0.8rem;
+    font-weight: 300;
+    color: var(--cream-dim);
+    line-height: 1.6;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.35s 0.1s, transform 0.35s 0.1s;
+  }
+
+  .photo-item:hover .photo-overlay-caption {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .photo-src {
+    font-size: 0.68rem;
+    color: var(--gold-dim);
+    margin-top: 0.5rem;
+    word-break: break-all;
+  }
+
+  /* ── Q&A ── */
+  .qa-list { margin-top: 1rem; }
+
+  .qa-item {
+    padding: 2.5rem 0;
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .qa-item:last-child { border-bottom: none; }
+
+  .qa-q {
+    font-size: 1.05rem;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--gold-light);
+    line-height: 1.5;
+    padding-top: 0.2rem;
+  }
+
+  .qa-a {
+    font-size: 0.97rem;
+    font-weight: 300;
+    color: var(--cream-dim);
+    line-height: 1.85;
+  }
+
+  .qa-a ul {
+    list-style: none;
+    margin: 0.5rem 0;
+  }
+
+  .qa-a ul li {
+    padding: 0.4rem 0 0.4rem 1.25rem;
+    position: relative;
+    border-bottom: 1px solid rgba(201,168,76,0.06);
+    font-size: 0.93rem;
+  }
+
+  .qa-a ul li::before {
+    content: '♩';
+    position: absolute;
+    left: 0;
+    color: var(--gold-dim);
+    font-size: 0.75rem;
+    top: 0.55rem;
+  }
+
+  .qa-src {
+    margin-top: 0.75rem;
+    font-size: 0.73rem;
+    color: var(--cream-mute);
+  }
+
+  .qa-src a {
+    color: var(--gold-dim);
+    text-decoration: none;
+  }
+  .qa-src a:hover { color: var(--gold); }
+
+  /* ── ELEMENTS OF MUSIC ── */
+  .work-banner {
+    background: var(--dark3);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 2rem 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .work-banner::after {
+    content: '♪';
+    position: absolute;
+    right: 2rem;
+    font-size: 6rem;
+    color: rgba(201,168,76,0.06);
+    line-height: 1;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .work-banner-title {
+    font-size: 1.8rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--cream);
+    margin-bottom: 0.2rem;
+  }
+
+  .work-banner-sub {
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 300;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+  }
+
+  .work-banner-line {
+    width: 1px;
+    height: 50px;
+    background: rgba(201,168,76,0.3);
+    flex-shrink: 0;
+  }
+
+  .elements-grid {
+    display: grid;
+    gap: 1.5px;
+  }
+
+  .element-card {
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,0.08);
+    padding: 2.5rem;
+    display: grid;
+    grid-template-columns: 180px 1fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+    transition: border-color 0.3s;
+  }
+
+  .element-card:hover { border-color: rgba(201,168,76,0.25); }
+
+  .element-name-block { padding-top: 0.2rem; }
+
+  .element-number {
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 100;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .element-name {
+    font-size: 2rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--gold-light);
+    line-height: 1.1;
+  }
+
+  .element-col-label {
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 100;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .element-text {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--cream-dim);
+    line-height: 1.8;
+  }
+
+  .el-src {
+    margin-top: 0.75rem;
+    font-size: 0.7rem;
+    color: var(--cream-mute);
+  }
+  .el-src a { color: var(--gold-dim); text-decoration: none; }
+  .el-src a:hover { color: var(--gold); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 4rem 2rem;
+    text-align: center;
+  }
+
+  .footer-title {
+    font-size: 2.5rem;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .footer-sub {
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 100;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--cream-mute);
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.25rem; }
+    section { padding: 4rem 1.25rem; }
+    .qa-item { grid-template-columns: 1fr; gap: 1rem; }
+    .element-card { grid-template-columns: 1fr; gap: 1.25rem; }
+    .photo-grid { grid-template-columns: 1fr; }
+    .photo-item:nth-child(1), .photo-item:nth-child(4) { grid-column: span 1; }
+    .photo-item:nth-child(1) .photo-thumb, .photo-item:nth-child(4) .photo-thumb { aspect-ratio: 4/3; }
+    .photo-overlay { transform: translateY(0); }
+    .photo-overlay-caption { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">Cultural Soundscapes</span>
+  <ul class="nav-links">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#photos">Photos</a></li>
+    <li><a href="#questions">Questions</a></li>
+    <li><a href="#music">Music</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines">
+    <div class="hero-line"></div>
+    <div class="hero-line"></div>
+    <div class="hero-line"></div>
+    <div class="hero-line"></div>
+    <div class="hero-line"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Independent Study Project &nbsp;·&nbsp; Cultural Soundscapes</p>
+    <h1 class="hero-title">Jazz as a<br><em>Cultural Revolution</em></h1>
+    <p class="hero-subtitle">c. 1910 – 1950 &nbsp;&nbsp;·&nbsp;&nbsp; United States of America</p>
+    <div class="hero-rule"></div>
+  </div>
+</div>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="section-header reveal">
+    <span class="section-number">01 &mdash;</span>
+    <h2 class="section-title">A General Overview</h2>
+  </div>
+
+  <p class="body-text reveal">Jazz emerged in the early 20th century in the city of New Orleans, blending musical traditions from African, Caribbean, and European cultures. Characterized by improvisation, syncopated rhythms, and expressive melodies, jazz quickly spread across the United States during the 1910s and 1920s. The music became especially popular during the era known as the Jazz Age, when it was played in dance halls, clubs, and on radio broadcasts. Important early styles included New Orleans jazz, Dixieland, swing, and big band music.</p>
+
+  <div class="pullquote reveal">
+    "Jazz was more than just entertainment — it had become a cultural revolution."
+  </div>
+
+  <p class="body-text reveal">During a time of racial segregation and social change, jazz provided African American musicians with a form of artistic expression that could help introduce Black culture to a wider audience. Musicians such as Louis Armstrong, Duke Ellington, and Ella Fitzgerald helped shape the genre and influence music around the world. By the 1940s and 1950s, jazz had become one of the most important and influential musical styles in history, laying the foundation for many modern genres.</p>
+
+  <div class="sources reveal">
+    <p class="sources-label">Sources</p>
+    <a href="https://www.britannica.com/art/jazz">britannica.com/art/jazz</a>
+    <a href="https://thecanadianencyclopedia.ca/en/article/jazz">thecanadianencyclopedia.ca/en/article/jazz</a>
+    <a href="https://americanhistory.si.edu/explore/projects/smithsonian-jazz/education/what-is-jazz">americanhistory.si.edu — Smithsonian Jazz Education</a>
+  </div>
+</section>
+
+<!-- PHOTOS -->
+<section id="photos">
+  <div class="section-header reveal">
+    <span class="section-number">02 &mdash;</span>
+    <h2 class="section-title">Visual Record</h2>
+  </div>
+
+  <div class="photo-grid reveal">
+
+    <div class="photo-item">
+      <div class="photo-thumb">
+        <div class="photo-label-top">Louis Armstrong</div>
+        <div class="photo-icon">🎺</div>
+      </div>
+      <div class="photo-overlay">
+        <div class="photo-overlay-title">Portrait of Louis Armstrong, Carnegie Hall, c. 1947</div>
+        <div class="photo-overlay-caption">One of the most transformative figures in jazz history. Armstrong came to prominence in the 1920s, wowing audiences with his trumpet solos, improvisations, and scat singing, shifting jazz from collective ensemble music to a solo art form.
+          <div class="photo-src">loc.gov/item/2023868449/</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="photo-item">
+      <div class="photo-thumb">
+        <div class="photo-label-top">The Cotton Club</div>
+        <div class="photo-icon">🌙</div>
+      </div>
+      <div class="photo-overlay">
+        <div class="photo-overlay-title">Cotton Club Marquee, Harlem, 1920s</div>
+        <div class="photo-overlay-caption">The most famous jazz venue of the era. Black musicians performed for white-only audiences — capturing the tension between jazz's cultural power and the racial inequality of the time.
+          <div class="photo-src">digitalcollections.nypl.org</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="photo-item">
+      <div class="photo-thumb">
+        <div class="photo-label-top">King Oliver's Creole Jazz Band</div>
+        <div class="photo-icon">🎷</div>
+      </div>
+      <div class="photo-overlay">
+        <div class="photo-overlay-title">King Oliver's Creole Jazz Band, Chicago, 1923</div>
+        <div class="photo-overlay-caption">Historically important — shows the full range of instruments used in early jazz: trombone, drums, cornet, trumpet, piano, banjo, and clarinet. A young Louis Armstrong appears kneeling in front.
+          <div class="photo-src">syncopatedtimes.com</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="photo-item">
+      <div class="photo-thumb">
+        <div class="photo-label-top">Benny Goodman, Carnegie Hall 1938</div>
+        <div class="photo-icon">🎵</div>
+      </div>
+      <div class="photo-overlay">
+        <div class="photo-overlay-title">Benny Goodman on Stage at Carnegie Hall, 1938</div>
+        <div class="photo-overlay-caption">One of the most important jazz performances in history. The first time audiences sat to listen rather than dance, and one of the first racially integrated performances before a paying audience.
+          <div class="photo-src">bennygoodman.com/carnegie-hall/</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="photo-item">
+      <div class="photo-thumb">
+        <div class="photo-label-top">Savoy Ballroom, 1947</div>
+        <div class="photo-icon">💃</div>
+      </div>
+      <div class="photo-overlay">
+        <div class="photo-overlay-title">Dancing at the Savoy Ballroom, Harlem, 1947</div>
+        <div class="photo-overlay-caption">The first dance club in America where Black and white people could freely dance together — one of the most culturally significant spaces of the jazz revolution.
+          <div class="photo-src">messynessychic.com</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="photo-item">
+      <div class="photo-thumb">
+        <div class="photo-label-top">Dizzy Gillespie, Downbeat Club 1947</div>
+        <div class="photo-icon">🎶</div>
+      </div>
+      <div class="photo-overlay">
+        <div class="photo-overlay-title">Dizzy Gillespie Performing, New York, c. Aug. 1947</div>
+        <div class="photo-overlay-caption">A founder of bebop, Gillespie transformed jazz from dance-focused swing toward a more complex, artistic form of expression alongside Charlie Parker.
+          <div class="photo-src">loc.gov/item/2023867748/</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <p style="font-size:0.75rem; color: var(--cream-mute); margin-top: 1rem; font-style: italic;">Hover over each photo to read the caption and source.</p>
+</section>
+
+<!-- MAIN QUESTIONS -->
+<section id="questions">
+  <div class="section-header reveal">
+    <span class="section-number">03 &mdash;</span>
+    <h2 class="section-title">Main Questions</h2>
+  </div>
+
+  <div class="qa-list">
+
+    <div class="qa-item reveal">
+      <div class="qa-q">How does this music reflect the society in which it was created?</div>
+      <div class="qa-a">
+        Jazz reflects a society that was deeply divided by race but also full of creativity and change. Jazz developed as a revolutionary art form that challenged conventional musical structures through its use of improvisation, syncopation, and collaborative performance, emerging from communities that had experienced slavery and the lack of freedom. The fact that Black musicians created something so powerful and popular during a time when they were being treated as lesser citizens shows how music became their voice when society tried to silence them.
+        <div class="qa-src">
+          <a href="https://historyrise.com/cultural-resistance-jazz-blues-and-the-civil-rights-movement/">historyrise.com</a> &nbsp;·&nbsp;
+          <a href="https://www.britannica.com/art/jazz">britannica.com/art/jazz</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-item reveal">
+      <div class="qa-q">How has this music affected the culture of the country/people?</div>
+      <div class="qa-a">
+        Jazz affected the culture of the people by transforming American culture beyond just music. The popularity of jazz in the 1920s and 1930s contributed to the gradual acceptance of African American culture in mainstream society, and with artists such as Billie Holiday and Ella Fitzgerald, societal norms were challenged for future generations. Jazz also affected other forms of culture such as drama, fashion, and literature, becoming a catalyst for change that turned into a cultural movement in and of itself.
+        <div class="qa-src">
+          <a href="https://www.usahistorytimeline.com/pages/the-impact-of-jazz-on-american-society-6d73dde9.php">usahistorytimeline.com</a> &nbsp;·&nbsp;
+          <a href="https://nmaahc.si.edu/explore/stories/new-african-american-identity-harlem-renaissance">nmaahc.si.edu</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-item reveal">
+      <div class="qa-q">How has your opinion of your piece of music changed over the course of this project?</div>
+      <div class="qa-a">At first, jazz sounded like background music to me — something old that played in movies, elevators, or hotel lobbies. After researching, playing, and listening to jazz more carefully, I started to notice how complex and intentional every part of it is. The improvisation especially stood out to me since every performance has the potential to be slightly different depending on the player, helping with its uniqueness. I now have a much deeper respect for the skill and emotions that go into playing it.</div>
+    </div>
+
+    <div class="qa-item reveal">
+      <div class="qa-q">Which aspects of this selection appeal to you? Which do you dislike? Why?</div>
+      <div class="qa-a">I especially like the swing and beat that jazz provides, which gives the music much more energy and momentum, allowing for it to feel alive and exciting. As a trumpet player, I also enjoy listening to the brass instruments and learning from the way jazz musicians play. Though some parts I dislike about jazz is how it may sometimes feel too fast and overwhelming, which may ruin the melodic tone and turn it into a jumbled mess. The constant high energy can feel like a lot, especially in a big band performance where every instrument plays at full volume.</div>
+    </div>
+
+    <div class="qa-item reveal">
+      <div class="qa-q">What are some of the uses of this type of music in different communities?</div>
+      <div class="qa-a">
+        <ul>
+          <li>Dance halls and ballrooms (swing dancing, the Lindy Hop, the Charleston)</li>
+          <li>Nightclubs and speakeasies during Prohibition</li>
+          <li>Concert halls and formal performances (e.g. Carnegie Hall)</li>
+          <li>Radio broadcasts reaching rural and working-class communities</li>
+          <li>Cultural and political expression for African American communities</li>
+          <li>Funerals and street parades in New Orleans</li>
+        </ul>
+        <br>Overall, jazz can be played in any condition and could be used to boost morale and spirit in people listening.
+        <div class="qa-src"><a href="https://www.britannica.com/art/jazz">britannica.com/art/jazz</a></div>
+      </div>
+    </div>
+
+    <div class="qa-item reveal">
+      <div class="qa-q">Why is this music meaningful to me?</div>
+      <div class="qa-a">Jazz is meaningful to me because it shows how music can be more than just entertainment — it can be resistance, identity, and survival. The fact that African American musicians created something so globally influential during one of the most unjust periods in American history is incredible. It also laid the foundation for almost every genre of popular music that exists today, from rock and roll to hip hop, which makes it directly relevant to music I already listen to. Since I am also a trumpet player, jazz helps provide me with some inspiration as I watch professionals like Louis Armstrong play, allowing me to learn from them and improve my own playing.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ELEMENTS OF MUSIC -->
+<section id="music">
+  <div class="section-header reveal">
+    <span class="section-number">04 &mdash;</span>
+    <h2 class="section-title">Elements of Music</h2>
+  </div>
+
+  <div class="work-banner reveal">
+    <div>
+      <div class="work-banner-sub">Name of Work</div>
+      <div class="work-banner-title">Take the "A" Train</div>
+    </div>
+    <div class="work-banner-line"></div>
+    <div>
+      <div class="work-banner-sub">Composer</div>
+      <div style="font-size:1rem; font-weight:300; color: var(--cream-dim); margin-top:0.2rem;">Billy Strayhorn</div>
+    </div>
+    <div class="work-banner-line"></div>
+    <div>
+      <div class="work-banner-sub">Performed by</div>
+      <div style="font-size:1rem; font-weight:300; color: var(--cream-dim); margin-top:0.2rem;">Duke Ellington and His Orchestra &nbsp;·&nbsp; 1941</div>
+    </div>
+  </div>
+
+  <div class="elements-grid">
+
+    <div class="element-card reveal">
+      <div class="element-name-block">
+        <div class="element-number">Element 01</div>
+        <div class="element-name">Rhythm</div>
+      </div>
+      <div>
+        <div class="element-col-label">Analysis</div>
+        <div class="element-text">The rhythm in "Take the 'A' Train" is a classic swing rhythm — steady, driving, and energetic. It is built on a 4-beat pattern with a strong emphasis on the offbeats, which gives the music its characteristic bouncy, swinging feel.</div>
+      </div>
+      <div>
+        <div class="element-col-label">How it demonstrates this element</div>
+        <div class="element-text">This piece is built on a steady pulse in a metre of 4, with an off-beat rhythm and swung rhythm layered on top — a relaxed rhythm style typical of jazz. The drums and bass lock together tightly to keep the rhythm moving forward, making the song feel like a speeding train, which is exactly what it was meant to represent.
+          <div class="el-src">Source: <a href="https://www.britannica.com/art/jazz">britannica.com/art/jazz</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="element-card reveal">
+      <div class="element-name-block">
+        <div class="element-number">Element 02</div>
+        <div class="element-name">Timbre</div>
+      </div>
+      <div>
+        <div class="element-col-label">Analysis</div>
+        <div class="element-text">The timbre of "Take the A Train" is rich, bright, and full, created by the large big band lineup of trumpets, trombones, saxophones, piano, bass, and drums all playing together.</div>
+      </div>
+      <div>
+        <div class="element-col-label">How it demonstrates this element</div>
+        <div class="element-text">The smooth unison saxophones state the melody, while the muted trumpets and open trombones alternately provide rhythmic emphases behind them. The trumpet soloist uses a Harmon mute in the bell of his trumpet, creating a range of contrasting tonal colours throughout the piece.
+          <div class="el-src">Source: <a href="https://swingandbeyond.com/2016/03/22/take-the-a-train-composed-and-arranged-by-billy-strayhorn/">swingandbeyond.com</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="element-card reveal">
+      <div class="element-name-block">
+        <div class="element-number">Element 03</div>
+        <div class="element-name">Tempo</div>
+      </div>
+      <div>
+        <div class="element-col-label">Analysis</div>
+        <div class="element-text">The tempo of "Take the A Train" is medium-fast and steady throughout, giving the piece its exciting, energetic character without becoming too overwhelming or chaotic.</div>
+      </div>
+      <div>
+        <div class="element-col-label">How it demonstrates this element</div>
+        <div class="element-text">The song begins with a short sequence of repeated chords on the piano before the orchestra kicks in at full power with a horn-driven tempo that recalls a speeding train. The consistent tempo makes the music easy to follow and great for dancing, which is why it became one of the most popular swing era songs of its time.
+          <div class="el-src">Source: <a href="https://aboutalexandria.substack.com/p/the-best-of-whats-around-duke-ellington">aboutalexandria.substack.com</a></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-title">Jazz</div>
+  <div class="footer-sub">Cultural Soundscapes &nbsp;·&nbsp; Independent Study Project &nbsp;·&nbsp; c. 1910–1950</div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
